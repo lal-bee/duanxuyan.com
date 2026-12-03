@@ -1,0 +1,33 @@
+---
+import { render } from 'astro:content';
+import EmptyState from '../components/EmptyState.astro';
+import PageHeading from '../components/PageHeading.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { formatDate, getPublishedEntries } from '../lib/content';
+
+const entries = await getPublishedEntries('timeline');
+const events = await Promise.all(entries.map(async (entry) => ({
+  ...entry.data,
+  ...await render(entry),
+})));
+const title = '时间轴';
+const description = '按时间记录个人成长与重要人生节点。';
+---
+
+<SiteLayout {title} {description}>
+  <div class="site-shell page-shell">
+    <PageHeading {title} {description} />
+    {events.length > 0 ? (
+      <ol class="timeline">
+        {events.map(({ title, description, date, Content }) => (
+          <li>
+            <time datetime={date}>{formatDate(date)}</time>
+            <h2>{title}</h2>
+            <p>{description}</p>
+            <div class="markdown"><Content /></div>
+          </li>
+        ))}
+      </ol>
+    ) : <EmptyState title="暂无成长节点" />}
+  </div>
+</SiteLayout>

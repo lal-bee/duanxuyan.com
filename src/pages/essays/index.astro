@@ -1,0 +1,20 @@
+---
+import EmptyState from '../../components/EmptyState.astro';
+import EntryList from '../../components/EntryList.astro';
+import PageHeading from '../../components/PageHeading.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getPublishedEntries } from '../../lib/content';
+
+const entries = await getPublishedEntries('essays');
+const title = '生活随笔';
+const description = '写下日常见闻，以及由此展开的思考。';
+---
+
+<SiteLayout {title} {description}>
+  <div class="site-shell page-shell">
+    <PageHeading {title} {description} />
+    {entries.length > 0
+      ? <EntryList {entries} />
+      : <EmptyState title="暂无随笔" />}
+  </div>
+</SiteLayout>

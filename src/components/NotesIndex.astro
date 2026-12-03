@@ -1,0 +1,36 @@
+---
+import EmptyState from './EmptyState.astro';
+import EntryList from './EntryList.astro';
+import PageHeading from './PageHeading.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { getPublishedEntries } from '../lib/content';
+import { noteCategories, noteCategoryLabels, type NoteCategory } from '../lib/site';
+
+interface Props {
+  category?: NoteCategory;
+}
+
+const { category } = Astro.props;
+const articles = await getPublishedEntries('notes');
+const entries = category ? articles.filter((entry) => entry.data.category === category) : articles;
+const categoryLabel = category ? noteCategoryLabels[category] : undefined;
+const description = '归档 SQL、Python、Linux 与工业软件相关的技术笔记。';
+---
+
+<SiteLayout title={categoryLabel ? `${categoryLabel} · 技术笔记` : '技术笔记'} description={description}>
+  <div class="site-shell page-shell">
+    <PageHeading title="技术笔记" description={description} />
+    <nav class="category-nav" aria-label="技术笔记分类">
+      <a href="/notes/" aria-current={!category ? 'page' : undefined}>全部</a>
+      {noteCategories.map((topic) => (
+        <a href={`/notes/category/${topic}/`} aria-current={topic === category ? 'page' : undefined}>
+          {noteCategoryLabels[topic]}
+        </a>
+      ))}
+    </nav>
+    {entries.length > 0
+      ? <EntryList entries={entries} />
+      : <EmptyState title={categoryLabel ? `暂无 ${categoryLabel} 笔记` : '暂无技术笔记'} />}
+  </div>
+</SiteLayout>
+

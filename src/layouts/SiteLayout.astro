@@ -1,0 +1,53 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import { site } from '../lib/site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  notFound?: boolean;
+}
+
+const { title, description = site.description, notFound = false } = Astro.props;
+const pageTitle = title ? `${title} | ${site.title}` : site.title;
+const canonical = Astro.site && !notFound ? new URL(Astro.url.pathname, Astro.site) : undefined;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {notFound && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('duanxuyan-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {
+        // The stylesheet follows the system theme when storage is unavailable.
+      }
+    </script>
+  </head>
+  <body class="flex min-h-svh flex-col">
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <SiteHeader />
+    <main id="main-content" class="flex-1" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="site-shell flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+        <span>{site.name} <span class="footer-divider">·</span> <span lang="en">{site.englishName}</span></span>
+        <span class="flex items-center gap-4">
+          <span>{site.domain}</span>
+          <span class="footer-version">{site.version}</span>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
+

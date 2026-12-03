@@ -155,3 +155,33 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Local environment and credentials
+.envrc
+.dev.vars
+.dev.vars.*
+.npmrc
+.netrc
+.aws/
+.ssh/
+.secrets/
+secrets/
+credentials/
+credentials.json
+secrets.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.kdbx
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+
+# Local tool state and logs
+.codex/
+/.tools/github-cli/

@@ -1,0 +1,114 @@
+---
+import Icon from './Icon.astro';
+import { navigation, site } from '../lib/site';
+
+const pathname = `${Astro.url.pathname.replace(/\/$/, '')}/`;
+---
+
+<header class="site-header">
+  <div class="site-shell header-inner">
+    <a class="site-brand inline-flex items-center gap-3" href="/" aria-label={`${site.title} · 首页`}>
+      <img src="/favicon.svg" alt="" width="34" height="34" />
+      <span>{site.name}</span>
+    </a>
+
+    <nav class="site-nav" id="site-navigation" aria-label="主导航">
+      <ul class="nav-list">
+        {navigation.map(({ href, label }) => {
+          const current = href === pathname;
+          const active = current || (href !== '/' && pathname.startsWith(href));
+          return (
+            <li>
+              <a href={href} class:list={{ active }} aria-current={current ? 'page' : undefined}>
+                {label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="header-actions flex items-center gap-2">
+      <button class="icon-button theme-toggle" type="button" aria-label="深色主题" aria-pressed="false" data-theme-toggle hidden>
+        <Icon name="moon" class="moon-icon" />
+        <Icon name="sun" class="sun-icon" />
+      </button>
+      <button class="icon-button menu-toggle" type="button" aria-label="导航菜单" aria-controls="site-navigation" aria-expanded="false" data-menu-toggle hidden>
+        <Icon name="menu" class="menu-icon" />
+        <Icon name="close" class="close-icon" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  const storageKey = 'duanxuyan-theme';
+  const themeToggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+
+  if (themeToggle) {
+    const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : systemTheme.matches;
+    const updateThemeButton = () => {
+      const dark = isDark();
+      themeToggle.setAttribute('aria-pressed', String(dark));
+      themeToggle.title = dark ? '切换至浅色主题' : '切换至深色主题';
+    };
+
+    themeToggle.hidden = false;
+    updateThemeButton();
+    themeToggle.addEventListener('click', () => {
+      const theme = isDark() ? 'light' : 'dark';
+      root.dataset.theme = theme;
+      try {
+        localStorage.setItem(storageKey, theme);
+      } catch {
+        // The active page can still switch themes when storage is unavailable.
+      }
+      updateThemeButton();
+    });
+
+    const restoreTheme = () => {
+      try {
+        const theme = localStorage.getItem(storageKey);
+        if (theme === 'light' || theme === 'dark') {
+          root.dataset.theme = theme;
+        } else {
+          delete root.dataset.theme;
+        }
+      } catch {
+        // Keep the theme chosen on this page when storage is unavailable.
+      }
+      updateThemeButton();
+    };
+
+    systemTheme.addEventListener('change', updateThemeButton);
+    window.addEventListener('pageshow', restoreTheme);
+    window.addEventListener('storage', (event) => {
+      if (event.key === storageKey || event.key === null) restoreTheme();
+    });
+  }
+
+  const menuToggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const navigation = document.getElementById('site-navigation');
+
+  if (menuToggle && navigation) {
+    const toggleMenu = (open: boolean) => {
+      menuToggle.setAttribute('aria-expanded', String(open));
+      navigation.dataset.open = String(open);
+    };
+
+    toggleMenu(false);
+    menuToggle.hidden = false;
+    menuToggle.addEventListener('click', () => toggleMenu(navigation.dataset.open !== 'true'));
+    navigation.addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('a')) toggleMenu(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || navigation.dataset.open !== 'true' || !menuToggle.offsetWidth) return;
+      toggleMenu(false);
+      menuToggle.focus();
+    });
+  }
+</script>
+

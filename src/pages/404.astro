@@ -1,0 +1,14 @@
+---
+import PageHeading from '../components/PageHeading.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const title = '页面未找到';
+const description = '你访问的页面可能已移动或不存在。';
+---
+
+<SiteLayout {title} {description} notFound>
+  <div class="site-shell page-shell">
+    <PageHeading {title} {description} />
+    <a class="button button-primary" href="/">返回首页</a>
+  </div>
+</SiteLayout>

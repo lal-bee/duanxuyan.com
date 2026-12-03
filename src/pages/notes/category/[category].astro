@@ -1,0 +1,19 @@
+---
+import NotesIndex from '../../../components/NotesIndex.astro';
+import { noteCategories, type NoteCategory } from '../../../lib/site';
+
+export function getStaticPaths() {
+  return noteCategories.map((category) => ({
+    params: { category },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: NoteCategory;
+}
+
+const { category } = Astro.props;
+---
+
+<NotesIndex {category} />

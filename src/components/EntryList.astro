@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { entryHref, formatDate } from '../lib/content';
+import { noteCategoryLabels } from '../lib/site';
+
+interface Props {
+  entries: CollectionEntry<'notes' | 'essays' | 'projects'>[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ul class="entry-list">
+  {entries.map((entry) => (
+    <li>
+      <a href={entryHref(entry.collection, entry.id)}>
+        <div class="entry-copy">
+          <h2>{entry.data.title}</h2>
+          <p>{entry.data.description}</p>
+        </div>
+        <p class="entry-meta">
+          {entry.collection === 'notes' && <span>{noteCategoryLabels[entry.data.category]}</span>}
+          <time datetime={entry.data.date}>{formatDate(entry.data.date)}</time>
+        </p>
+      </a>
+    </li>
+  ))}
+</ul>
+

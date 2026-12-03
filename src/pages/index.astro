@@ -1,0 +1,52 @@
+---
+import Icon from '../components/Icon.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { site } from '../lib/site';
+
+const sections = [
+  { href: '/notes/', icon: 'notes', title: '技术笔记', description: 'SQL、Python、Linux 与工业软件' },
+  { href: '/projects/', icon: 'projects', title: '个人项目', description: '个人作品与开发工具' },
+  { href: '/essays/', icon: 'essays', title: '生活随笔', description: '日常记录与思考' },
+  { href: '/timeline/', icon: 'timeline', title: '时间轴', description: '成长记录与重要节点' },
+] as const;
+---
+
+<SiteLayout>
+  <div class="site-shell">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="hero-copy">
+        <h1 id="home-title">{site.name}</h1>
+        <p class="hero-english" lang="en">{site.englishName}</p>
+        <p class="hero-description">
+          计算机专业背景，职业方向是软件实施。<br class="hero-break" />
+          在这里积累技术笔记，记录职业成长与日常思考。
+        </p>
+        <div class="hero-actions flex flex-wrap gap-3">
+          <a class="button button-primary" href="/notes/">浏览技术笔记</a>
+          <a class="button button-outline" href="/about/">关于我</a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img src="/images/misty-ridges.webp" alt="" width="1080" height="880" fetchpriority="high" />
+      </div>
+    </section>
+
+    <section class="home-directory" aria-labelledby="directory-title">
+      <h2 id="directory-title">站点索引</h2>
+      <ul class="directory-grid">
+        {sections.map(({ href, icon, title, description }) => (
+          <li>
+            <a href={href} class="directory-link">
+              <span class="directory-icon"><Icon name={icon} /></span>
+              <div>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</SiteLayout>

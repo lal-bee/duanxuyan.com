@@ -1,0 +1,20 @@
+---
+import EmptyState from '../../components/EmptyState.astro';
+import EntryList from '../../components/EntryList.astro';
+import PageHeading from '../../components/PageHeading.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getPublishedEntries } from '../../lib/content';
+
+const entries = await getPublishedEntries('projects');
+const title = '个人项目';
+const description = '在这里展示个人作品，并记录开发工具的用途与实现。';
+---
+
+<SiteLayout {title} {description}>
+  <div class="site-shell page-shell">
+    <PageHeading {title} {description} />
+    {entries.length > 0
+      ? <EntryList {entries} />
+      : <EmptyState title="暂无已发布项目" />}
+  </div>
+</SiteLayout>

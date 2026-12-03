@@ -1,0 +1,22 @@
+---
+import PageHeading from '../components/PageHeading.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const description = '我是段续延。这个网站用来积累技术知识，也用来记录职业成长和生活。';
+---
+
+<SiteLayout title="关于我" {description}>
+  <div class="site-shell page-shell">
+    <PageHeading title="关于我" {description} />
+    <dl class="profile">
+      <div>
+        <dt>专业背景</dt>
+        <dd>计算机专业</dd>
+      </div>
+      <div>
+        <dt>职业方向</dt>
+        <dd>软件实施</dd>
+      </div>
+    </dl>
+  </div>
+</SiteLayout>

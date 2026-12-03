@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { getPublishedEntries } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const entries = await getPublishedEntries('essays');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'essays'>;
+}
+
+const { entry } = Astro.props;
+---
+
+<ArticleLayout {entry} />
